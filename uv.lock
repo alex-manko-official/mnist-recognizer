@@ -260,6 +260,7 @@ source = { editable = "." }
 dependencies = [
     { name = "kagglehub" },
     { name = "numpy" },
+    { name = "scikit-learn" },
     { name = "skorch" },
     { name = "torch" },
     { name = "ubyte" },
@@ -269,6 +270,7 @@ dependencies = [
 requires-dist = [
     { name = "kagglehub", specifier = ">=1.0.4" },
     { name = "numpy", specifier = ">=2.5.5" },
+    { name = "scikit-learn", specifier = ">=1.10.0" },
     { name = "skorch", specifier = ">=1.4.0" },
     { name = "torch", specifier = ">=2.16.0" },
     { name = "ubyte", specifier = ">=1.0.1" },

@@ -1,9 +1,10 @@
 import ubyte
 from torch import nn
 import kagglehub
-from pathlib import Path
 import torch
 from torch.utils.data import DataLoader, TensorDataset
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
 
 def load_data():
     kagglehub.dataset_download("hojjatk/mnist-dataset", output_dir="data/")
@@ -75,12 +76,26 @@ def main():
 
     model.eval()
 
+    correct = 0
+    total = 0
+
     with torch.no_grad():
         print("Evaluating")
         for images, labels in test_loader:
-            images, labels = test_data
             predictions = model(images).argmax(dim=1)
-            accuracy = (predictions == labels).float().mean()
+            correct += (predictions == labels).sum().item()
+            total += labels.size(0)
+    
+    accuracy = correct / total
 
-    print(f"Accuracy: {accuracy.item():.2%}")
-    # У меня получилось accuracy = 98.59%
+    print(f"CNN accuracy: {accuracy:.2%}")
+
+    model = KNeighborsClassifier(n_neighbors=4)
+
+    X_train, y_train = train_data[0].reshape(-1, 784), train_data[1]
+    X_test, y_test = test_data[0].reshape(-1, 784), test_data[1]
+
+    model.fit(X_train, y_train)
+    knn_predictions = model.predict(X_test)
+
+    print(f"KNN accuracy: {accuracy_score(y_test, knn_predictions):.2%}")

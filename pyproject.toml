@@ -1,0 +1,23 @@
+[project]
+name = "image-recognizer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Alex Manko", email = "alex.manko.official@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "kagglehub>=1.0.4",
+    "numpy>=2.5.5",
+    "skorch>=1.4.0",
+    "torch>=2.16.0",
+    "ubyte>=1.0.1",
+]
+
+[project.scripts]
+image-recognizer = "image_recognizer.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
